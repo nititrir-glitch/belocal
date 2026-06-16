@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Uploaded media (keep dir, ignore contents)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# local sqlite dev database
+/prisma/*.db
+/prisma/*.db-journal

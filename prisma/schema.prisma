@@ -1,0 +1,293 @@
+// Vietnam travel storefront — data model.
+//
+// NOTE ON DATABASE: this uses SQLite for zero-setup local development.
+// For production, switch `provider` to "postgresql" and set DATABASE_URL to a
+// managed Postgres (Neon/Supabase/RDS). Enums are modelled as plain strings
+// (validated in TS via src/lib/enums.ts) so the schema is portable across both;
+// money is stored as integer VND (no decimals). See plan for details.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Catalog
+// ---------------------------------------------------------------------------
+
+model City {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  country     String    @default("Vietnam")
+  heroImage   String?
+  description String?
+  isPublished Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Category {
+  // kind: TRANSPORTATION | THINGS_TO_DO | ATTRACTIONS | TOURS
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  kind      String
+  sortOrder Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  // type: TOUR | ATTRACTION | TRANSPORT | THING_TO_DO
+  // status: DRAFT | PUBLISHED | ARCHIVED
+  id              String            @id @default(cuid())
+  slug            String            @unique
+  cityId          String
+  city            City              @relation(fields: [cityId], references: [id])
+  categoryId      String
+  category        Category          @relation(fields: [categoryId], references: [id])
+  type            String
+  title           String
+  summary         String?
+  descriptionRich String?
+  durationMins    Int?
+  attributes      Json?
+  status          String            @default("DRAFT")
+  currency        String            @default("VND")
+  media           ProductMedia[]
+  options         ProductOption[]
+  availability    AvailabilitySlot[]
+  orderItems      OrderItem[]
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([cityId, categoryId, status])
+}
+
+model ProductMedia {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+}
+
+model ProductOption {
+  // A bookable variant: "Adult", "Child", "Private car", etc.
+  id        String      @id @default(cuid())
+  productId String
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  sortOrder Int         @default(0)
+  prices    Price[]
+  orderItems OrderItem[]
+}
+
+model Price {
+  // audience: RETAIL | NET
+  // agentTier (NET only): STANDARD | GOLD | PLATINUM | null
+  id              String        @id @default(cuid())
+  productOptionId String
+  productOption   ProductOption @relation(fields: [productOptionId], references: [id], onDelete: Cascade)
+  audience        String
+  agentTier       String?
+  amount          Int // VND, whole dong
+  currency        String        @default("VND")
+  validFrom       DateTime?
+  validTo         DateTime?
+  createdAt       DateTime      @default(now())
+
+  @@index([productOptionId, audience, agentTier])
+}
+
+model AvailabilitySlot {
+  // status: OPEN | CLOSED
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  date      DateTime
+  capacity  Int
+  booked    Int      @default(0)
+  status    String   @default("OPEN")
+
+  @@unique([productId, date])
+  @@index([productId, date])
+}
+
+// ---------------------------------------------------------------------------
+// Users / Agents
+// ---------------------------------------------------------------------------
+
+model User {
+  // role: CUSTOMER | AGENT | ADMIN | STAFF
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?
+  role          String    @default("CUSTOMER")
+  emailVerified DateTime?
+  image         String?
+  customer      Customer?
+  agent         Agent?
+  accounts      Account[]
+  sessions      Session[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Customer {
+  id            String  @id @default(cuid())
+  userId        String  @unique
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone         String?
+  marketingOptIn Boolean @default(false)
+  orders        Order[]
+}
+
+model Agent {
+  // status: PENDING | APPROVED | SUSPENDED
+  // tier: STANDARD | GOLD | PLATINUM
+  id          String        @id @default(cuid())
+  userId      String        @unique
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName String
+  status      String        @default("PENDING")
+  tier        String        @default("STANDARD")
+  creditLimit Int           @default(0) // VND
+  currency    String        @default("VND")
+  orders      Order[]
+  ledger      LedgerEntry[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Orders / Bookings / Payments
+// ---------------------------------------------------------------------------
+
+model Order {
+  // channel: B2C | B2B
+  // status: PENDING | AWAITING_PAYMENT | PAID | CONFIRMED | ON_ACCOUNT | CANCELLED | REFUNDED | FAILED
+  // paymentMethod: ONLINE_2C2P | ON_ACCOUNT
+  id            String        @id @default(cuid())
+  orderNo       String        @unique
+  channel       String
+  customerId    String?
+  customer      Customer?     @relation(fields: [customerId], references: [id])
+  agentId       String?
+  agent         Agent?        @relation(fields: [agentId], references: [id])
+  contactName   String
+  contactEmail  String
+  contactPhone  String?
+  status        String        @default("PENDING")
+  paymentMethod String
+  subtotal      Int
+  total         Int
+  currency      String        @default("VND")
+  items         OrderItem[]
+  payments      Payment[]
+  ledgerEntries LedgerEntry[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+}
+
+model OrderItem {
+  id                String        @id @default(cuid())
+  orderId           String
+  order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId         String
+  product           Product       @relation(fields: [productId], references: [id])
+  productOptionId   String
+  productOption     ProductOption @relation(fields: [productOptionId], references: [id])
+  slotDate          DateTime?
+  qty               Int
+  unitPriceApplied  Int // snapshot
+  audienceApplied   String // RETAIL | NET — snapshot
+  agentTierApplied  String? // snapshot
+  lineTotal         Int
+  productTitle      String // snapshot for history integrity
+}
+
+model Payment {
+  // provider: "2C2P"
+  // status: INITIATED | SUCCESS | FAILED | REFUNDED
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider    String   @default("2C2P")
+  providerRef String // invoiceNo sent to 2C2P
+  amount      Int
+  currency    String   @default("VND")
+  status      String   @default("INITIATED")
+  rawPayload  Json?
+  processedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  @@unique([provider, providerRef]) // idempotency anchor
+}
+
+model LedgerEntry {
+  // type: DEBIT | CREDIT | PAYMENT | ADJUSTMENT
+  id           String   @id @default(cuid())
+  agentId      String
+  agent        Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  orderId      String?
+  order        Order?   @relation(fields: [orderId], references: [id])
+  type         String
+  amount       Int
+  balanceAfter Int
+  currency     String   @default("VND")
+  note         String?
+  createdAt    DateTime @default(now())
+
+  @@index([agentId, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js (NextAuth) adapter tables
+// ---------------------------------------------------------------------------
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires      DateTime
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}

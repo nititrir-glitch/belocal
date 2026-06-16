@@ -1,0 +1,16 @@
+<svg viewBox="78 46 148 148" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2A07B"/>
+      <stop offset="100%" stop-color="#C9A961"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(120, 120)">
+    <circle cx="32" cy="0" r="68" fill="url(#sun)"/>
+    <g fill="#0E2A47">
+      <rect x="0" y="-50" width="18" height="100" rx="2"/>
+      <path d="M 18,-50 Q 78,-50 78,-22 Q 78,2 50,5 Q 78,8 78,32 Q 78,50 18,50 L 18,30 Q 50,30 50,18 Q 50,8 22,8 L 22,-8 Q 50,-8 50,-18 Q 50,-30 18,-30 Z"/>
+    </g>
+    <circle cx="86" cy="-50" r="5.5" fill="#C9A961"/>
+  </g>
+</svg>
