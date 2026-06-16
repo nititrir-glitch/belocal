@@ -18,6 +18,7 @@ interface Item {
   categorySlug: string;
   type: string;
   status: string;
+  image: string | null;
 }
 
 function genSlots(productId: string, capacity = 20, days = 60) {
@@ -85,6 +86,14 @@ async function main() {
       const p = await prisma.product.create({ data });
       productId = p.id;
       created++;
+    }
+
+    // Photo (replace wholesale).
+    await prisma.productMedia.deleteMany({ where: { productId } });
+    if (it.image) {
+      await prisma.productMedia.create({
+        data: { productId, url: it.image, alt: it.title, sortOrder: 0 },
+      });
     }
 
     await prisma.productOption.create({

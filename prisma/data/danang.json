@@ -9,7 +9,8 @@
     "citySlug": "da-nang",
     "categorySlug": "transportation",
     "type": "TRANSPORT",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1696215103993-b0d8335cafa8?w=1200&q=80"
   },
   {
     "sku": "DN-Hook-02",
@@ -21,7 +22,8 @@
     "citySlug": "da-nang",
     "categorySlug": "transportation",
     "type": "TRANSPORT",
-    "status": "DRAFT"
+    "status": "DRAFT",
+    "image": null
   },
   {
     "sku": "DN-Hook-03",
@@ -33,7 +35,8 @@
     "citySlug": "da-nang",
     "categorySlug": "transportation",
     "type": "TRANSPORT",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1505018620898-92616e1849cc?w=1200&q=80"
   },
   {
     "sku": "DN-Hook-04",
@@ -45,7 +48,8 @@
     "citySlug": "da-nang",
     "categorySlug": "things-to-do",
     "type": "THING_TO_DO",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1643030080539-b411caf44c37?w=1200&q=80"
   },
   {
     "sku": "DN-Hook-05",
@@ -57,7 +61,8 @@
     "citySlug": "da-nang",
     "categorySlug": "tours",
     "type": "TOUR",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1720777366540-ca547cbddfa1?w=1200&q=80"
   },
   {
     "sku": "DN-Mass-01",
@@ -69,7 +74,8 @@
     "citySlug": "da-nang",
     "categorySlug": "attractions",
     "type": "ATTRACTION",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1663684591502-93887202a863?w=1200&q=80"
   },
   {
     "sku": "DN-Mass-02",
@@ -81,7 +87,8 @@
     "citySlug": "da-nang",
     "categorySlug": "tours",
     "type": "TOUR",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1506358517354-a0b210578f0d?w=1200&q=80"
   },
   {
     "sku": "DN-Mass-03",
@@ -93,7 +100,8 @@
     "citySlug": "da-nang",
     "categorySlug": "things-to-do",
     "type": "THING_TO_DO",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1563354860-799d15199ac3?w=1200&q=80"
   },
   {
     "sku": "DN-Mass-04",
@@ -105,7 +113,8 @@
     "citySlug": "da-nang",
     "categorySlug": "tours",
     "type": "TOUR",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1705823637026-92c0ef6d6222?w=1200&q=80"
   },
   {
     "sku": "DN-Mass-05",
@@ -117,7 +126,8 @@
     "citySlug": "da-nang",
     "categorySlug": "tours",
     "type": "TOUR",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1720777366540-ca547cbddfa1?w=1200&q=80"
   },
   {
     "sku": "DN-Star-01",
@@ -129,7 +139,8 @@
     "citySlug": "da-nang",
     "categorySlug": "tours",
     "type": "TOUR",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1721699031611-2318f5dbee17?w=1200&q=80"
   },
   {
     "sku": "DN-Star-02",
@@ -141,7 +152,8 @@
     "citySlug": "da-nang",
     "categorySlug": "tours",
     "type": "TOUR",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1708649290066-5f617003b93f?w=1200&q=80"
   },
   {
     "sku": "DN-Star-03",
@@ -153,7 +165,8 @@
     "citySlug": "da-nang",
     "categorySlug": "things-to-do",
     "type": "THING_TO_DO",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1664650440553-ab53804814b3?w=1200&q=80"
   },
   {
     "sku": "DN-Star-04",
@@ -165,7 +178,8 @@
     "citySlug": "da-nang",
     "categorySlug": "things-to-do",
     "type": "THING_TO_DO",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1641440615059-42c8ed3af8c8?w=1200&q=80"
   },
   {
     "sku": "DN-Star-05",
@@ -177,6 +191,7 @@
     "citySlug": "da-nang",
     "categorySlug": "things-to-do",
     "type": "THING_TO_DO",
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "image": "https://images.unsplash.com/photo-1723142282970-1fd415eec1ad?w=1200&q=80"
   }
 ]

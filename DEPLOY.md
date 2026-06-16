@@ -47,7 +47,8 @@ Sign up (free). Tip: click **"Continue with GitHub"** on each to also create Git
 3. **Environment Variables** — add each row from `.env.production.example`:
    | Name | Value |
    |------|-------|
-   | `DATABASE_URL` | your Neon string |
+   | `DATABASE_URL` | your Neon **pooled** string (host has `-pooler`) |
+   | `DIRECT_URL` | your Neon **direct** string (same, without `-pooler`) |
    | `AUTH_SECRET` | a long random string (`openssl rand -base64 32`) |
    | `AUTH_TRUST_HOST` | `true` |
    | `NEXT_PUBLIC_APP_URL` | `https://www.belocaltravel.com` |
