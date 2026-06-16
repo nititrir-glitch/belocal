@@ -43,7 +43,7 @@ Sign up (free). Tip: click **"Continue with GitHub"** on each to also create Git
 
 ## 5. Deploy to Vercel  👤 (with 🤖 guiding)
 1. Vercel → **Add New → Project → Import** your `belocal` GitHub repo.
-2. **Root Directory:** select **`web`** (the app lives in the `web/` folder). Important!
+2. **Root Directory:** leave as the **default** (this repo *is* the app).
 3. **Environment Variables** — add each row from `.env.production.example`:
    | Name | Value |
    |------|-------|
@@ -89,6 +89,6 @@ Two ways to make changes after launch:
 2. **Code/features:** Claude edits the code and pushes to GitHub; Vercel auto-deploys.
 
 ### Notes
-- App lives in the `web/` subfolder — that's why Vercel's Root Directory must be `web`.
+- The Git repo is the app itself (the `web/` folder) — Vercel Root Directory stays default.
 - Database migrations run automatically on each deploy (`vercel-build` script).
 - Image storage swaps to S3/Cloudinary later by editing only `src/server/storage.ts`.
