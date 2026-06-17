@@ -1,0 +1,43 @@
+# Firebase App Hosting configuration.
+# Public values are inline; sensitive values come from Cloud Secret Manager
+# (create them with `firebase apphosting:secrets:set NAME`, see FIREBASE.md).
+# DB URLs are needed at BUILD too (pages are prerendered from the database).
+
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  # Public (safe to inline) — needed at build and runtime.
+  - variable: NEXT_PUBLIC_APP_URL
+    value: https://www.belocaltravel.com
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_COMMERCE_ENABLED
+    value: "false"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: AUTH_TRUST_HOST
+    value: "true"
+    availability:
+      - RUNTIME
+
+  # Secrets (stored in Cloud Secret Manager, referenced by name).
+  - variable: DATABASE_URL
+    secret: DATABASE_URL
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: DIRECT_URL
+    secret: DIRECT_URL
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: AUTH_SECRET
+    secret: AUTH_SECRET
+    availability:
+      - RUNTIME
